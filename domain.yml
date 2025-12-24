@@ -1,0 +1,45 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - apply_loan
+  - check_loan_status
+  - faq_loan
+
+entities:
+  - loan_type
+  - amount
+
+slots:
+  loan_type:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: loan_type
+
+  amount:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: amount
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm your Loan Assistant. How can I help you today?"
+
+  utter_goodbye:
+    - text: "Goodbye! Have a great day!"
+
+  utter_ask_loan_type:
+    - text: "What type of loan are you interested in?"
+
+  utter_ask_amount:
+    - text: "How much would you like to borrow?"
+
+  utter_faq_loan:
+    - text: "Loan interest rates range between 5% to 10%."
+
+actions:
+  - action_submit_loan
+  - action_check_loan_status
